@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Hobbies</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700&family=Poppins:wght@400;500&display=swap" rel="stylesheet">
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+
+    body{
+      font-family:'Poppins', sans-serif;
+      background:white;
+      overflow-x:hidden;
+    }
+
+    /* TITLES */
+
+    .section-title,
+    .right-side h2,
+    .nav-links a{
+      font-family:'Montserrat', sans-serif;
+    }
+
+    /* NAVBAR */
+
+    .navbar{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+
+      padding:20px 60px;
+      background:white;
+
+      box-shadow:0 2px 5px rgba(0,0,0,0.1);
+    }
+
+    .logo img{
+      width:180px;
+      max-height:60px;
+      display:block;
+
+      transition:0.3s;
+    }
+
+    .logo img:hover{
+      opacity:0.85;
+    }
+
+    .nav-links{
+      display:flex;
+      gap:40px;
+      list-style:none;
+    }
+
+    .nav-links a{
+      position:relative;
+
+      text-decoration:none;
+      color:black;
+      font-size:20px;
+      font-weight:600;
+    }
+
+    /* HOVER LINE */
+
+    .nav-links a::after{
+      content:"";
+
+      position:absolute;
+      left:0;
+      bottom:-5px;
+
+      width:0%;
+      height:3px;
+
+      background:black;
+
+      transition:0.3s;
+    }
+
+    .nav-links a:hover::after{
+      width:100%;
+    }
+
+    /* HOBBIES SECTION */
+
+    .hobbies-section{
+      width:100%;
+      min-height:100vh;
+
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      align-items:center;
+
+      padding:60px 0;
+
+      position:relative;
+    }
+
+    /* TITLE */
+
+    .hobbies-title{
+      font-family:'Montserrat',sans-serif;
+      font-size:50px;
+
+      margin-bottom:1px;
+
+      color:black;
+    }
+
+    /* SLIDER */
+
+    .slider{
+      position:relative;
+
+      width:100%;
+      height:620px;
+
+      display:flex;
+      justify-content:center;
+      align-items:center;
+
+      overflow:hidden;
+    }
+
+    /* CARD */
+
+    .hobby-card{
+      position:absolute;
+
+      width:520px;
+      height:320px;
+
+      transition:
+      transform 0.8s cubic-bezier(.22,1,.36,1),
+      opacity 0.8s ease;
+
+      opacity:0;
+      transform:scale(0.7);
+    }
+
+    /* IMAGE */
+
+    .image-wrapper{
+      width:100%;
+      height:100%;
+
+      overflow:hidden;
+      border-radius:30px;
+
+      position:relative;
+    }
+
+    .image-wrapper img{
+      width:100%;
+      height:100%;
+
+      object-fit:cover;
+    }
+
+    /* CENTER */
+
+    .hobby-card.center{
+      transform:translateX(0) scale(1);
+
+      z-index:5;
+      opacity:1;
+    }
+
+    /* LEFT */
+
+    .hobby-card.left{
+      transform:translateX(-430px) scale(0.82);
+
+      opacity:0.45;
+
+      z-index:2;
+    }
+
+    /* RIGHT */
+
+    .hobby-card.right{
+      transform:translateX(430px) scale(0.82);
+
+      opacity:0.45;
+
+      z-index:2;
+    }
+
+    /* HIDDEN */
+
+    .hobby-card.hidden{
+      opacity:0;
+      pointer-events:none;
+    }
+
+    /* TEXT */
+
+    .hobby-name{
+      position:absolute;
+
+      left:50%;
+      bottom:35px;
+
+      transform:
+      translateX(-50%)
+      translateY(40px);
+
+      color:white;
+
+      font-size:20px;
+
+      letter-spacing:2px;
+
+      font-family:'Montserrat',sans-serif;
+
+      opacity:0;
+
+      transition:
+      transform 0.5s ease 0.3s,
+      opacity 0.5s ease 0.3s;
+    }
+
+    .hobby-card.center .hobby-name{
+      opacity:1;
+
+      transform:
+      translateX(-50%)
+      translateY(0);
+    }
+
+    /* BUTTONS */
+
+    .controls{
+      position:absolute;
+
+      width:100%;
+      top:50%;
+
+      transform:translateY(-50%);
+
+      display:flex;
+      justify-content:space-between;
+
+      padding:0 100px;
+
+      pointer-events:none;
+
+      z-index:100;
+    }
+
+    .nav-btn{
+      width:70px;
+      height:70px;
+
+      border:none;
+      border-radius:50%;
+
+      background:rgba(255,255,255,0.85);
+
+      font-size:32px;
+      font-weight:bold;
+
+      cursor:pointer;
+
+      transition:0.25s ease;
+
+      pointer-events:auto;
+
+      box-shadow:0 4px 10px rgba(0,0,0,0.12);
+
+      position:relative;
+
+      z-index:101;
+    }
+
+    .nav-btn:hover{
+      background:white;
+
+      transform:scale(1.08);
+    }
+
+    /* MUSIC BUTTON */
+
+    #musicBtn{
+      position:fixed;
+
+      left:30px;
+      bottom:30px;
+
+      width:170px;
+      height:65px;
+
+      border:none;
+      border-radius:50px;
+
+      background:rgba(255,255,255,0.85);
+      color:black;
+
+      font-family:'Montserrat', sans-serif;
+      font-size:14px;
+      font-weight:700;
+
+      cursor:pointer;
+
+      transition:0.25s ease;
+
+      box-shadow:0 4px 10px rgba(0,0,0,0.12);
+
+      z-index:999;
+    }
+
+    #musicBtn:hover{
+      background:white;
+
+      transform:scale(1.08);
+    }
+
+    /* FOOTER */
+
+    footer{
+      text-align:center;
+
+      padding:80px;
+      margin-top:70px;
+
+      background:black;
+      color:white;
+
+      font-size:20px;
+    }
+
+    /* MOBILE */
+
+    @media(max-width:900px){
+
+      .navbar{
+        padding:20px;
+      }
+
+      .nav-links{
+        gap:20px;
+      }
+
+      .nav-links a{
+        font-size:16px;
+      }
+
+      .hobby-card{
+        width:360px;
+        height:230px;
+      }
+
+      .hobby-card.left{
+        transform:translateX(-260px) scale(0.8);
+      }
+
+      .hobby-card.right{
+        transform:translateX(260px) scale(0.8);
+      }
+
+      .controls{
+        padding:0 40px;
+      }
+
+    }
+
+    @media(max-width:700px){
+
+      .hobby-card.left,
+      .hobby-card.right{
+        opacity:0;
+      }
+
+      .hobbies-title{
+        font-size:40px;
+      }
+
+      .nav-links{
+        display:none;
+      }
+
+      .controls{
+        padding:0 15px;
+      }
+
+      .nav-btn{
+        width:55px;
+        height:55px;
+
+        font-size:24px;
+      }
+
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+
+  <nav class="navbar">
+
+    <div class="logo">
+
+      <a href="index.html">
+        <img src="berawanlogo.jpeg" alt="logo">
+      </a>
+
+    </div>
+
+    <ul class="nav-links">
+      <li><a href="about.html">About</a></li>
+      <li><a href="profile.html">Profile</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="hobbies.html">Hobbies</a></li>
+      <li><a href="other.html">Other</a></li>
+    </ul>
+
+  </nav>
+
+  <!-- HOBBIES -->
+
+  <section class="hobbies-section">
+
+    <h1 class="hobbies-title">HOBBIES</h1>
+
+    <div class="slider">
+
+      <!-- CARD 1 -->
+      <div class="hobby-card">
+        <div class="image-wrapper">
+          <img src="adithobi.jpeg">
+          <div class="hobby-name">Tennis</div>
+        </div>
+      </div>
+
+      <!-- CARD 2 -->
+      <div class="hobby-card">
+        <div class="image-wrapper">
+          <img src="anisahobi.jpeg">
+          <div class="hobby-name">Futsal</div>
+        </div>
+      </div>
+
+      <!-- CARD 3 -->
+      <div class="hobby-card">
+        <div class="image-wrapper">
+          <img src="awanhobi.jpeg">
+          <div class="hobby-name">Badminton</div>
+        </div>
+      </div>
+
+      <!-- CARD 4 -->
+      <div class="hobby-card">
+        <div class="image-wrapper">
+          <img src="dickyhobi.jpeg">
+          <div class="hobby-name">Running</div>
+        </div>
+      </div>
+
+      <!-- CARD 5 -->
+      <div class="hobby-card">
+        <div class="image-wrapper">
+          <img src="martinhobi.jpeg">
+          <div class="hobby-name">Reading Manga</div>
+        </div>
+      </div>
+
+      <!-- CARD 6 -->
+      <div class="hobby-card">
+        <div class="image-wrapper">
+          <img src="abilhobi.jpeg">
+          <div class="hobby-name">Playing Game</div>
+        </div>
+      </div>
+
+      <!-- CARD 7 -->
+      <div class="hobby-card">
+        <div class="image-wrapper">
+          <img src="ranggahobi.jpeg">
+          <div class="hobby-name">Taekwondo</div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- BUTTONS -->
+
+    <div class="controls">
+
+      <button class="nav-btn" id="prevBtn">‹</button>
+
+      <button class="nav-btn" id="nextBtn">›</button>
+
+    </div>
+
+  </section>
+
+  <!-- MUSIC -->
+
+  <button id="musicBtn">♫ MUSIC OFF</button>
+
+  <audio id="bgMusic"></audio>
+
+  <!-- FOOTER -->
+
+  <footer>
+    Copyright © 2026 Berawan Group
+  </footer>
+
+<script>
+
+const cards = document.querySelectorAll('.hobby-card');
+
+const nextBtn = document.getElementById('nextBtn');
+
+const prevBtn = document.getElementById('prevBtn');
+
+let current = 0;
+
+/* UPDATE */
+
+function updateSlider(){
+
+  cards.forEach(card=>{
+    card.className = 'hobby-card hidden';
+  });
+
+  let prev =
+  (current - 1 + cards.length) % cards.length;
+
+  let next =
+  (current + 1) % cards.length;
+
+  cards[current].className =
+  'hobby-card center';
+
+  cards[prev].className =
+  'hobby-card left';
+
+  cards[next].className =
+  'hobby-card right';
+}
+
+/* START */
+
+updateSlider();
+
+/* SONGS */
+
+const songs = [
+
+  "aditlagu.mpeg",
+  "anisalagu.mp4",
+  "awanlagu.mpeg",
+  "dikilagu.mpeg",
+  "martinlagu.aac",
+  "abillagu.mpeg",
+  "ranggalagu.mpeg"
+
+];
+
+/* AUDIO */
+
+const bgMusic =
+document.getElementById("bgMusic");
+
+const musicBtn =
+document.getElementById("musicBtn");
+
+let musicEnabled = false;
+
+/* LOAD SONG */
+
+function loadSong(index){
+
+  bgMusic.pause();
+
+  bgMusic.currentTime = 0;
+
+  bgMusic.src = songs[index];
+
+  bgMusic.load();
+
+  /* AUTO TURN OFF */
+
+  musicEnabled = false;
+
+  musicBtn.innerHTML =
+  "♫ MUSIC OFF";
+
+}
+
+/* FIRST SONG */
+
+loadSong(current);
+
+/* MUSIC BUTTON */
+
+musicBtn.addEventListener("click", ()=>{
+
+  if(!musicEnabled){
+
+    musicEnabled = true;
+
+    bgMusic.play();
+
+    musicBtn.innerHTML =
+    "♫ MUSIC ON";
+
+  }
+
+  else{
+
+    musicEnabled = false;
+
+    bgMusic.pause();
+
+    musicBtn.innerHTML =
+    "♫ MUSIC OFF";
+
+  }
+
+});
+
+/* NEXT */
+
+nextBtn.addEventListener('click', ()=>{
+
+  current =
+  (current + 1) % cards.length;
+
+  updateSlider();
+
+  loadSong(current);
+
+});
+
+/* PREV */
+
+prevBtn.addEventListener('click', ()=>{
+
+  current =
+  (current - 1 + cards.length) % cards.length;
+
+  updateSlider();
+
+  loadSong(current);
+
+});
+
+</script>
+
+</body>
+</html>

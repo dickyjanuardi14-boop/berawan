@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>White Chaos</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+  *{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+  }
+
+  body{
+  background:
+  linear-gradient(rgba(0,0,0,0.45),
+  rgba(0,0,0,0.45)),
+  url('kawaguchibg.jpeg');
+
+  background-size:cover;
+  background-position:center;
+
+  overflow:hidden;
+
+  font-family:'Montserrat', sans-serif;
+}
+
+  .chaos-section{
+    height:100vh;
+
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+
+    gap:50px;
+  }
+
+  /* COMMON */
+
+  a{
+    text-decoration:none;
+  }
+
+  marquee{
+    padding:15px 0;
+
+    text-transform:uppercase;
+    font-weight:800;
+
+    transition:0.3s ease;
+
+    cursor:pointer;
+  }
+
+  marquee:hover{
+    transform:scale(1.01);
+
+    opacity:0.85;
+  }
+
+  /* FIRST */
+
+  .m1{
+    background: none;
+
+    color:#ffffff;
+
+    font-size:28px;
+    letter-spacing:5px;
+  }
+
+  /* SECOND */
+
+  .m2{
+    background: none;
+
+    color:#ff9595;
+
+    font-size:55px;
+    letter-spacing:8px;
+  }
+
+  /* THIRD */
+
+  .m3{
+    background:white;
+
+    color:#b5b5b5;
+
+    font-size:95px;
+    letter-spacing:12px;
+  }
+
+</style>
+</head>
+
+<body>
+
+<section class="chaos-section">
+
+  <!-- FIRST -->
+
+  <a href="contact.html" target="_blank">
+
+    <marquee 
+      class="m1"
+      direction="right"
+      scrollamount="7">
+
+      BERAWAN 1EA23 • BERAWAN 1EA23 • BERAWAN 1EA23 •
+
+    </marquee>
+
+  </a>
+
+  <!-- SECOND -->
+
+  <a href="hobbies.html" target="_blank">
+
+    <marquee 
+      class="m2"
+      direction="left"
+      scrollamount="14">
+
+      BERAWAN 1EA23 • BERAWAN 1EA23 • BERAWAN 1EA23 •
+
+    </marquee>
+
+</section>
+
+</body>
+</html>
